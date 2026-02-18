@@ -1,0 +1,36 @@
+server:
+  port: 6666
+
+spring:
+  application:
+    name: APIGateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-service
+              uri: lb://AUTHSERVICE
+              predicates:
+                - Path=/user/**
+              filters:
+                - RewritePath=/user/(?<segment>.*), /${segment}
+
+
+#server:
+#  port: 6666
+#
+#spring:
+#  application:
+#    name: APIGateway
+#
+#  cloud:
+#    gateway:
+#      routes:
+#        - id: user-service
+#          uri: lb://AUTHSERVICE
+#          predicates:
+#            - Path=/user/**
+#          filters:
+#            - RewritePath=/user/(?<segment>.*), /${segment}
